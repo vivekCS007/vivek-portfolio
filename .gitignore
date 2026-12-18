@@ -1,0 +1,8 @@
+node_modules/
+dist/
+standalone.html
+.env*
+.DS_Store
+.vite/
+.openai/
+.cache/

@@ -1,0 +1,57 @@
+name: Portfolio
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    # 05:47, 11:47, 17:47 and 23:47 in India
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore previous profile results and save this run's results
+        uses: actions/cache@v6
+        with:
+          path: .cache/coding-stats.json
+          key: portfolio-stats-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            portfolio-stats-v1-
+      - run: npm ci
+      - run: npm test
+      - name: Build React and refresh coding profiles
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+{
+  "name": "vivek-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/sync-stats.mjs --publish",
+    "preview": "vite preview",
+    "test": "node --test",
+    "standalone": "npm run build && node scripts/standalone.mjs",
+    "stats:check": "node scripts/check-stats.mjs",
+    "stats:sync": "node scripts/sync-stats.mjs",
+    "start": "vite"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "prettier": "^3.7.4",
+    "vite": "^7.3.0"
+  }
+}
